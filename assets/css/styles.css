@@ -1,106 +1,709 @@
-/*=============== GOOGLE FONTS ===============*/
-@import url("https://fonts.googleapis.com/css2?family=Galada&family=Montserrat:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Galada&family=Montserrat:wght@400;600;700&display=swap");
 
-/*=============== VARIABLES CSS ===============*/
 :root {
-  --header-height: 3.5rem;
-
-  /*========== Colors ==========*/
-  /*Color mode HSL(hue, saturation, lightness)*/
-  --first-color: hsl(1, 100%, 38%);
-  --white-color: hsl(0, 0%, 100%);
-
-  /*========== Font and typography ==========*/
-  /*.5rem = 8px | 1rem = 16px ...*/
+  --header-height: 3.75rem;
+  --crimson-deep: #6a0807;
+  --crimson-mid: #b20400;
+  --gold-light: #fff1be;
+  --gold: #f4c652;
+  --white: #ffffff;
   --body-font: "Montserrat", sans-serif;
-  --second-font: "Galada", cursive;
-  --biggest-font-size: 3rem;
-  --normal-font-size: .938rem;
-
-  /*========== Font weight ==========*/
-  --font-regular: 400;
-  --font-semi-bold: 600;
-
-  /*========== z index ==========*/
-  --z-tooltip: 10;
-  --z-fixed: 100;
+  --title-font: "Galada", cursive;
 }
 
-/*========== Responsive typography ==========*/
-@media screen and (min-width: 1150px) {
-  :root {
-    --biggest-font-size: 4.5rem;
-    --h3-font-size: 1.25rem;
-    --normal-font-size: 1rem;
-  }
-}
-
-/*=============== BASE ===============*/
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  background: var(--crimson-deep);
+  color: var(--white);
   font-family: var(--body-font);
-  font-size: var(--normal-font-size);
-  color: var(--white-color);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-ul {
-  list-style: none;
+button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
 }
 
 a {
+  color: inherit;
   text-decoration: none;
 }
 
 img {
   display: block;
   max-width: 100%;
-  height: auto;
-}
-
-/*=============== REUSABLE CSS CLASSES ===============*/
-.container {
-  max-width: 1120px;
-  margin-inline: 1.5rem;
 }
 
 .main {
   overflow: hidden;
 }
 
-/*=============== HEADER & NAV ===============*/
+/* ==================== HEADER ==================== */
+.header {
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 40;
+}
 
+.nav {
+  align-items: center;
+  display: flex;
+  height: var(--header-height);
+  justify-content: space-between;
+  margin-inline: auto;
+  width: min(calc(100% - 2.5rem), 1200px);
+}
 
-/* Navigation for mobile devices */
+.nav__logo {
+  font-family: var(--title-font);
+  font-size: clamp(1.25rem, 1.5vw, 1.55rem);
+  font-weight: 400;
+  text-shadow: 0 2px 10px rgba(45, 0, 0, 0.45);
+}
 
+/* ==================== STAGE ==================== */
+.home {
+  background: linear-gradient(180deg, #620605 0%, #9b0503 55%, #d60400 100%);
+  min-height: 100svh;
+}
 
-/* Show menu */
+.home__container {
+  height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
 
+.home__bg {
+  height: 100%;
+  left: 50%;
+  object-fit: cover;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: -5;
+}
 
-/*=============== HOME ===============*/
+/* ==================== SKY ATMOSPHERE ==================== */
+.sky-atmosphere {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -3;
+}
 
+.sky-moon-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 230, 170, 0.22) 0%,
+    rgba(255, 190, 120, 0.09) 35%,
+    rgba(255, 120, 80, 0) 70%
+  );
+  border-radius: 50%;
+  height: clamp(280px, 44vw, 620px);
+  position: absolute;
+  right: 8%;
+  top: -12%;
+  width: clamp(280px, 44vw, 620px);
+}
 
-/* Animated Clouds */
+.sky-stars {
+  inset: 0;
+  position: absolute;
+}
 
+.sky-star {
+  animation: twinkle var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  background: #fff6d9;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255, 236, 178, 0.85);
+  height: var(--size, 3px);
+  opacity: 0.4;
+  position: absolute;
+  width: var(--size, 3px);
+}
 
-/* Animated sled */
+.sky-star--diamond {
+  background: transparent;
+  box-shadow: none;
+  height: var(--size, 10px);
+  width: var(--size, 10px);
+}
 
+.sky-star--diamond::before,
+.sky-star--diamond::after {
+  background: linear-gradient(90deg, transparent, #fff3c7, transparent);
+  content: "";
+  height: 1.5px;
+  left: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+}
 
-/* Snow color */
+.sky-star--diamond::after {
+  transform: translateY(-50%) rotate(90deg);
+}
 
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
 
-/*=============== BREAKPOINTS ===============*/
-/* For small devices */
+/* ==================== INITIAL CLOUD FLOW ==================== */
+.home__cloud {
+  filter: drop-shadow(0 8px 18px rgba(70, 0, 0, 0.18));
+  height: auto;
+  pointer-events: none;
+  position: absolute;
+  width: 80px;
+  z-index: 0;
+}
 
+.home__cloud-1 {
+  animation: cloud-1 12s linear infinite;
+  left: 2rem;
+  top: 5rem;
+}
 
-/* For medium devices */
+.home__cloud-2 {
+  animation: cloud-2 12s linear infinite;
+  right: 2rem;
+  top: 8.5rem;
+}
 
+@keyframes cloud-1 {
+  0% { margin-left: 100%; }
+  100% { margin-left: -1000px; }
+}
 
-/* For large devices */
+@keyframes cloud-2 {
+  0% { margin-right: -1000px; }
+  100% { margin-right: 100%; }
+}
 
+@media screen and (min-width: 1024px) {
+  .home__cloud {
+    width: 120px;
+  }
+}
 
-/* For taller devices */
+/* ==================== HERO: CONTINUOUSLY FLOWING SLEIGH + BANNER ==================== */
+.sky-rig {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  left: 0;
+  margin-inline: auto;
+  max-width: 1120px;
+  position: absolute;
+  right: 0;
+  top: clamp(3.6rem, 7vh, 5.2rem);
+  user-select: none;
+  width: min(94vw, 960px);
+  will-change: transform;
+  z-index: 12;
+}
+
+.sky-rig:focus-visible {
+  outline: 2px dashed var(--gold-light);
+  outline-offset: 8px;
+  border-radius: 16px;
+}
+
+.banner-assembly {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: row-reverse;
+  flex: 0 1 auto;
+  margin-right: clamp(-3.2rem, -4vw, -1.6rem);
+  margin-top: clamp(0.2rem, 1vh, 0.7rem);
+  position: relative;
+  transform-origin: right center;
+  will-change: transform;
+}
+
+.banner-ropes--desktop {
+  flex: none;
+  height: clamp(68px, 7.6vw, 102px);
+  margin-bottom: clamp(18px, 2.2vw, 30px);
+  margin-left: -34px;
+  margin-right: -12px;
+  overflow: visible;
+  width: clamp(78px, 9.5vw, 126px);
+  z-index: 1;
+}
+
+.banner-ropes--mobile {
+  display: none;
+}
+
+.banner-body {
+  position: relative;
+  transform-origin: right center;
+  width: clamp(290px, 41vw, 495px);
+  z-index: 2;
+}
+
+.banner-svg {
+  display: block;
+  height: auto;
+  overflow: visible;
+  width: 100%;
+}
+
+.banner-tail--left {
+  animation: tail-flutter 2.8s ease-in-out infinite;
+  transform-origin: 54px 68px;
+}
+
+@keyframes tail-flutter {
+  0%, 100% { transform: skewY(0deg) rotate(0deg); }
+  50% { transform: skewY(-2.5deg) rotate(-1.5deg); }
+}
+
+.hanging-charm {
+  animation: charm-swing 2.1s ease-in-out infinite;
+  transform-origin: 0px 0px;
+}
+
+.hanging-charm--1 { animation-delay: 0s; }
+.hanging-charm--2 { animation-delay: -0.65s; animation-duration: 2.4s; }
+.hanging-charm--3 { animation-delay: -1.15s; animation-duration: 1.95s; }
+
+@keyframes charm-swing {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.banner-text {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  inset: 25% 13% 34% 13%;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+}
+
+.banner-eyebrow {
+  color: #a96d08;
+  font-size: clamp(0.46rem, 0.72vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  margin-bottom: clamp(0.06rem, 0.2vw, 0.16rem);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.banner-name {
+  background: linear-gradient(180deg, #980705 0%, #d4120c 58%, #900503 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(255, 240, 198, 0.95));
+  font-family: var(--title-font);
+  font-size: clamp(1.5rem, 3.2vw, 2.95rem);
+  font-weight: 400;
+  line-height: 0.96;
+  padding-inline: 0.2rem;
+  white-space: nowrap;
+}
+
+.sled-wrap {
+  flex: none;
+  position: relative;
+  transform-origin: center;
+  width: clamp(205px, 26vw, 330px);
+  z-index: 3;
+}
+
+.home__sled {
+  filter: drop-shadow(0 10px 18px rgba(70, 0, 0, 0.28)) drop-shadow(0 0 18px rgba(255, 242, 200, 0.22));
+  height: auto;
+  width: 100%;
+}
+
+.sled-glint {
+  animation: glint-pulse 2s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(255, 245, 200, 0.55) 0%, rgba(255, 220, 120, 0) 70%);
+  border-radius: 50%;
+  bottom: 8%;
+  height: 36px;
+  left: -4%;
+  pointer-events: none;
+  position: absolute;
+  width: 36px;
+}
+
+@keyframes glint-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* ==================== VILLAGE SCENE ==================== */
+.home__scene {
+  aspect-ratio: 2000 / 1334;
+  height: auto;
+  left: 50%;
+  max-width: none;
+  pointer-events: none;
+  position: absolute;
+  top: 0%;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: 2;
+}
+
+.home__img {
+  height: 100%;
+  inset: 0;
+  max-width: none;
+  position: absolute;
+  width: 100%;
+}
+
+/* Central Tree Star Halo */
+.tree-star-aura {
+  height: 10%;
+  left: 49.72%;
+  pointer-events: none;
+  position: absolute;
+  top: 27.4%;
+  transform: translate(-50%, -50%);
+  width: 6.7%;
+  z-index: 3;
+}
+
+.tree-star-ring {
+  animation: star-aura-pulse 2.6s ease-in-out infinite;
+  background: radial-gradient(
+    circle,
+    rgba(255, 246, 198, 0.95) 0%,
+    rgba(255, 210, 82, 0.5) 36%,
+    rgba(255, 190, 60, 0) 72%
+  );
+  border-radius: 50%;
+  inset: -45%;
+  position: absolute;
+}
+
+.tree-star-rays {
+  animation: star-rays-breathe 3.8s ease-in-out infinite;
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(255, 248, 212, 0.9) 50%, transparent 100%) center / 160% 2px no-repeat,
+    linear-gradient(0deg, transparent 0%, rgba(255, 248, 212, 0.9) 50%, transparent 100%) center / 2px 160% no-repeat;
+  inset: -25%;
+  position: absolute;
+}
+
+@keyframes star-aura-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+@keyframes star-rays-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.18) rotate(8deg); }
+}
+
+/* Twinkling Fairy Lights on Central Tree */
+.tree-lights {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 4;
+}
+
+.fairy-light {
+  animation: bulb-twinkle 2.1s ease-in-out var(--d, 0s) infinite;
+  background: radial-gradient(circle, #fffdf0 0%, #ffd86b 55%, rgba(255, 200, 60, 0) 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px rgba(255, 224, 122, 0.75);
+  height: clamp(6px, 0.65vw, 11px);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(6px, 0.65vw, 11px);
+}
+
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.75); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.28); }
+}
+
+/* Cozy warm glow radiating from cottages */
+.window-glow {
+  animation: window-breathe 4.2s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(255, 226, 148, 0.34) 0%, rgba(255, 190, 80, 0) 72%);
+  border-radius: 50%;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.window-glow--left { height: 18%; left: 9%; top: 53%; width: 12%; }
+.window-glow--mid-left { animation-delay: -1.3s; height: 12%; left: 28%; top: 68%; width: 9%; }
+.window-glow--right-low { animation-delay: -2.1s; height: 16%; left: 63%; top: 62%; width: 10%; }
+.window-glow--right-high { animation-delay: -0.7s; height: 18%; left: 70%; top: 47%; width: 11%; }
+
+@keyframes window-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* ==================== MERRY CHRISTMAS TITLE ==================== */
+.home__title {
+  bottom: clamp(1.6rem, 4.4vh, 3.3rem);
+  display: grid;
+  isolation: isolate;
+  left: 0;
+  line-height: 0.92;
+  margin-inline: auto;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  width: fit-content;
+  z-index: 15;
+}
+
+.title-snow-outline,
+.title-snow-text {
+  font-family: var(--title-font);
+  font-size: clamp(2.85rem, min(5.4vw, 8.6vh), 4.8rem);
+  font-weight: 400;
+  grid-area: 1 / 1;
+  padding: 0.04em 0.14em 0;
+}
+
+.title-snow-outline {
+  color: #ffffff;
+  filter: drop-shadow(0 5px 12px rgba(95, 8, 8, 0.18));
+  -webkit-text-stroke: 8px #ffffff;
+  text-shadow: 0 3px 0 #e6f3ff;
+  z-index: 1;
+}
+
+.title-snow-text {
+  color: #d20700;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==================== THREE.JS SNOW CANVAS ==================== */
+.snow-canvas {
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 25;
+}
+
+/* ==================== MUSIC TOGGLE ==================== */
+.music-toggle {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid rgba(229, 179, 66, 0.75);
+  border-radius: 999px;
+  bottom: 1.4rem;
+  box-shadow: 0 6px 20px rgba(70, 0, 0, 0.22);
+  color: #a90705;
+  display: inline-flex;
+  font-size: 0.85rem;
+  font-weight: 700;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  position: fixed;
+  right: 1.4rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 35;
+}
+
+.music-toggle:hover {
+  box-shadow: 0 8px 24px rgba(70, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.music-toggle:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.music-toggle i {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.music-toggle.is-playing i {
+  animation: music-pulse 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes music-pulse {
+  to { transform: scale(1.18); }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media screen and (max-width: 1023px) {
+  .home__scene {
+    height: 92%;
+    top: 10%;
+    width: auto;
+  }
+
+  .music-toggle {
+    bottom: auto;
+    font-size: 0.78rem;
+    padding: 0.46rem 0.8rem;
+    right: 0.9rem;
+    top: 4rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .home__scene {
+    height: 82%;
+    top: 18%;
+    width: auto;
+  }
+
+  .sky-rig {
+    align-items: center;
+    flex-direction: column-reverse;
+    justify-content: center;
+    top: 4.5rem;
+    width: 94vw;
+  }
+
+  .sled-wrap {
+    width: clamp(215px, 58vw, 285px);
+  }
+
+  .banner-assembly {
+    align-items: center;
+    flex-direction: column;
+    margin-right: 0;
+    margin-top: -3.2rem;
+    transform-origin: top center;
+  }
+
+  .banner-ropes--desktop {
+    display: none;
+  }
+
+  .banner-ropes--mobile {
+    display: block;
+    height: 86px;
+    margin-bottom: -24px;
+    margin-top: -10px;
+    overflow: visible;
+    width: min(86vw, 315px);
+    z-index: 1;
+  }
+
+  .banner-body {
+    width: min(92vw, 355px);
+  }
+
+  .banner-text {
+    inset: 24% 13% 35% 13%;
+  }
+
+  .banner-eyebrow {
+    font-size: 0.52rem;
+    letter-spacing: 0.16em;
+  }
+
+  .banner-name {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+  }
+
+  .home__cloud-2 {
+    display: none;
+  }
+
+  .music-toggle__label {
+    display: none;
+  }
+
+  .music-toggle {
+    border-radius: 50%;
+    height: 2.3rem;
+    justify-content: center;
+    padding: 0;
+    right: 0.9rem;
+    top: 4.1rem;
+    width: 2.3rem;
+  }
+
+  .home__title {
+    bottom: 2.4rem;
+  }
+
+  .title-snow-outline,
+  .title-snow-text {
+    font-size: clamp(2.65rem, 11vw, 3.6rem);
+  }
+}
+
+@media screen and (min-width: 769px) and (max-height: 820px) {
+  .sky-rig {
+    top: clamp(2.8rem, 5vh, 3.8rem);
+  }
+
+  .sled-wrap {
+    width: clamp(190px, 20vw, 260px);
+  }
+
+  .banner-body {
+    width: clamp(300px, 35vw, 430px);
+  }
+
+  .home__title {
+    bottom: 1.4rem;
+  }
+
+  .title-snow-outline,
+  .title-snow-text {
+    font-size: clamp(2.5rem, 6vh, 3.6rem);
+  }
+
+  .music-toggle {
+    bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
