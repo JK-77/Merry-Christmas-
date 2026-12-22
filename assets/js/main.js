@@ -33,6 +33,10 @@ if (skyStarsEl) {
 // Music toggle (preserves original audio file)
 const musicToggle = document.getElementById('music-toggle')
 const christmasAudio = document.getElementById('christmas-audio')
+const experienceGate = document.getElementById('experience-gate')
+const experienceStart = document.getElementById('experience-start')
+const experienceStatus = document.getElementById('experience-status')
+const experienceNotice = document.getElementById('experience-notice')
 
 if (musicToggle && christmasAudio) {
   const musicLabel = musicToggle.querySelector('.music-toggle__label')
@@ -51,14 +55,43 @@ if (musicToggle && christmasAudio) {
     musicLabel.textContent = 'Audio unavailable'
   })
 
-  christmasAudio.play().catch(() => {})
+  if (experienceGate && experienceStart && experienceStatus && experienceNotice) {
+    experienceGate.hidden = false
+    experienceStart.addEventListener('click', async () => {
+      experienceStart.disabled = true
+      experienceStatus.textContent = ''
 
-  const unlockAudio = () => {
-    christmasAudio.muted = false
-    if (christmasAudio.paused) christmasAudio.play().catch(() => {})
+      let fullscreenMessage = ''
+      let fullscreenRequest = Promise.resolve()
+      if (!document.fullscreenElement) {
+        if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+          try {
+            fullscreenRequest = document.documentElement.requestFullscreen().catch(() => {
+              fullscreenMessage = 'Full screen was blocked; continuing in this browser window.'
+            })
+          } catch {
+            fullscreenMessage = 'Full screen could not start; continuing in this browser window.'
+          }
+        } else {
+          fullscreenMessage = 'Full screen is unavailable in this browser; continuing in this window.'
+        }
+      }
+
+      christmasAudio.muted = false
+      try {
+        await christmasAudio.play()
+        await fullscreenRequest
+        experienceGate.hidden = true
+        if (fullscreenMessage) {
+          experienceNotice.textContent = fullscreenMessage
+          experienceNotice.hidden = false
+        }
+      } catch {
+        experienceStatus.textContent = 'The song could not start. Please try again or use the Play tune button.'
+        experienceStart.disabled = false
+      }
+    })
   }
-  window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true })
-  window.addEventListener('keydown', unlockAudio, { once: true })
 
   musicToggle.addEventListener('click', async e => {
     e.stopPropagation()

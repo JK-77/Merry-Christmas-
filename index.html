@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#8e0605" />
     <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.css" />
-    <link rel="stylesheet" href="assets/css/styles.css?v=bday-laptop-3" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=experience-start-1" />
     <title>Merry Christmas — Happy Birthday, Anushka!</title>
   </head>
   <body>
@@ -223,7 +223,7 @@
           <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
 
           <!-- Background Music Control -->
-          <audio id="christmas-audio" src="assets/audio/twisterium-christmas-tune-645249.mp3" preload="metadata" autoplay muted loop></audio>
+          <audio id="christmas-audio" src="assets/audio/twisterium-christmas-tune-645249.mp3" preload="metadata" loop></audio>
           <button class="music-toggle" id="music-toggle" type="button" aria-label="Play tune" aria-pressed="false">
             <i class="ri-music-2-line" aria-hidden="true"></i>
             <span class="music-toggle__label">Play tune</span>
@@ -232,9 +232,20 @@
       </section>
     </main>
 
+    <div class="experience-gate" id="experience-gate" role="dialog" aria-modal="true" aria-labelledby="experience-title" hidden>
+      <div class="experience-gate__card">
+        <p class="experience-gate__eyebrow">Merry Christmas</p>
+        <h2 class="experience-gate__title" id="experience-title">Ready for a little Christmas magic?</h2>
+        <p class="experience-gate__description">Click once to enter full screen and start the Christmas song.</p>
+        <button class="experience-gate__start" id="experience-start" type="button">Start the celebration</button>
+        <p class="experience-gate__status" id="experience-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="experience-notice" id="experience-notice" role="status" aria-live="polite" hidden></p>
+
     <script src="assets/js/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
     <script src="assets/js/snow-engine.js?v=bday-loop-1" defer></script>
-    <script src="assets/js/main.js?v=bday-loop-3" defer></script>
+    <script src="assets/js/main.js?v=experience-start-1" defer></script>
   </body>
 </html>

@@ -563,6 +563,112 @@ img {
   animation: music-pulse 0.65s ease-in-out infinite alternate;
 }
 
+.experience-gate {
+  align-items: center;
+  background: rgba(36, 0, 0, 0.72);
+  backdrop-filter: blur(7px);
+  display: grid;
+  inset: 0;
+  justify-items: center;
+  padding: 1.5rem;
+  position: fixed;
+  z-index: 100;
+}
+
+.experience-gate[hidden],
+.experience-notice[hidden] {
+  display: none;
+}
+
+.experience-gate__card {
+  background: rgba(255, 249, 238, 0.97);
+  border: 2px solid rgba(244, 198, 82, 0.9);
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 60px rgba(30, 0, 0, 0.38);
+  color: #780705;
+  max-width: 34rem;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  text-align: center;
+  width: min(100%, 34rem);
+}
+
+.experience-gate__eyebrow {
+  color: #a96d08;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.experience-gate__title {
+  font-family: var(--title-font);
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-top: 0.4rem;
+}
+
+.experience-gate__description {
+  color: #59332b;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0.7rem 0 1.4rem;
+}
+
+.experience-gate__start {
+  background: linear-gradient(180deg, #c90c07, #8c0605);
+  border: 2px solid #e5b342;
+  border-radius: 999px;
+  box-shadow: 0 5px 16px rgba(130, 9, 5, 0.25);
+  color: #fffaf0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.experience-gate__start:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.experience-gate__start:focus-visible {
+  outline: 3px solid #a96d08;
+  outline-offset: 3px;
+}
+
+.experience-gate__start:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.experience-gate__status {
+  color: #8c0605;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-top: 1rem;
+}
+
+.experience-gate__status:empty {
+  display: none;
+}
+
+.experience-notice {
+  background: rgba(255, 249, 238, 0.97);
+  border: 1px solid rgba(229, 179, 66, 0.8);
+  border-radius: 999px;
+  color: #780705;
+  font-size: 0.85rem;
+  left: 50%;
+  max-width: calc(100% - 2rem);
+  padding: 0.65rem 1rem;
+  position: fixed;
+  text-align: center;
+  top: 1rem;
+  transform: translateX(-50%);
+  z-index: 101;
+}
+
 @keyframes music-pulse {
   to { transform: scale(1.18); }
 }
